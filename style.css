@@ -91,3 +91,12 @@ details p,details pre{margin:10px 0;font-size:15px}
 @media(max-width:370px){#shell{padding:0 15px}nav button{padding:6px 10px;gap:5px;font-size:12px}.word{font-size:24px}.chapter,.box{padding:15px}.stat{gap:12px}.stat b{font-size:46px}.top{gap:6px;font-size:11px}.person canvas{width:68px}.cta{font-size:19px}}
 @media(max-width:324px){nav button{padding:5px 9px}nav .ic{display:none}.stat{flex-wrap:wrap}.word{font-size:22px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Toutes les polices en style Glyph (Doto) */
+body,h1,h2,h3,p,button,input,textarea,pre,.sample,.small,.muted,.eyebrow,.tag,.micro,.caps,.top,.word,.dot,nav button{
+  font-family:var(--dot) !important;
+  letter-spacing:.01em;
+}
+body{font-weight:700;font-size:15.5px;line-height:1.5}
+.small,.sample,.micro,.eyebrow,.tag,.top{font-weight:700}
+pre.sample{border-left:2px solid var(--red);background:#0c0c0e;font-size:13.5px;line-height:1.55}

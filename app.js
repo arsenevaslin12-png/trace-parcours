@@ -12,7 +12,7 @@ function safeName(){return (document.body.dataset.eleve||'').replace(/[^a-zA-ZÀ
 const seed=()=>crypto.getRandomValues(new Uint32Array(1))[0];
 const number=n=>String(n).padStart(2,'0');
 const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-let state,lessons,list,view='accueil',fatal=false,draw=0,stamp=0;
+let state,lessons,list,view='accueil',fatal=false,draw=0,stamp=0,intro=!localStorage.getItem('trace-intro-ok');
 function error(){
  fatal=true;nav.innerHTML='';top.innerHTML='';
  app.innerHTML='<h1>Pause du cours</h1><p>Impossible de lire ou d’enregistrer ta progression. Aucune réponse supplémentaire ne sera comptée. Vérifie l’espace libre et la mise à jour d’Android System WebView.</p><button class="cta" id="retry">Réessayer</button>';
@@ -179,11 +179,24 @@ function result(i,ch){
  '<div class="box"><h2>'+ch.titre+'</h2><p>'+ch.rappel+'</p></div>'+
  btn('suite',i===9?'Bilan final':'Chapitre suivant')+review(h)+btn('accueil','Retour à l’accueil','discret','');
 }
+function welcome(){
+ return '<div class="room">'+dial()+
+ '<div class="eyebrow">00 // Bienvenue</div>'+
+ '<h1 class="dot">Bienvenue dans Trace.</h1>'+
+ '<p class="small">Jarvis va t’accompagner étape par étape. Ici, pas de cours longs ni de blabla : des fiches courtes, des schémas clairs et des vrais cas concrets pour maîtriser l’IA, les outils no-code, le business et l’opsec.</p>'+
+ '<pre class="sample">  [1] Fiche + schéma\n         ↓\n  [2] 8 défis concrets\n         ↓\n  [3] Bilan & progression</pre>'+
+ '<section class="box"><h2>Comment ça marche ?</h2><p class="small">• 10 chapitres pratiques (80 défis au total)<br>• Tape tes réponses, Jarvis corrige et t’explique pourquoi<br>• Sauvegardé 100 % sur ton téléphone, sans compte</p></section>'+
+ mainBtn('commencer','Commencer avec Jarvis')+'</div>';
+}
 function render(){
  if(fatal)return;
  stamp++;
  const i=Trace.chapitre(state),ch=lessons[i],p=state.phase,course=view==='cours';
  top.innerHTML='<span>'+Trace.score(state.historique)+' / 80 pts</span><span class="profile">'+(prenom[0]||'T')+'</span>';
+ if(intro){
+   nav.innerHTML='';app.className='home';
+   app.innerHTML=welcome();window.scrollTo(0,0);animate('ecoute');return;
+ }
  nav.innerHTML=course&&p!=='fin'?'':[['accueil','Accueil'],['plan','Cours'],['stats','Bilan']].map(([key,title])=>'<button data-act="'+key+'" class="'+(view===key||(course&&key==='stats')?'active':'')+'">'+ic(key)+title+'</button>').join('');
  app.className=view==='accueil'?'home':course&&p==='question'?'quiz':'';
  let html,mode='veille';
@@ -198,6 +211,7 @@ function render(){
 }
 function go(a){
  if(fatal)return;
+ if(a==='commencer'){localStorage.setItem('trace-intro-ok','1');intro=false;render();return}
  if(a==='indice'){train('Indice');return}
  if(a==='pause'){train('Pause');view='accueil'}
  else if(['accueil','plan','stats','cours'].includes(a))view=a;

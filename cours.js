@@ -118,5 +118,67 @@ function parcours(seed) {
       ['Quel terme désigne la recherche d’infos à partir de sources publiques légales ?', 'osint', 'Open Source Intelligence : vérifier une entreprise, un domaine ou une source publique.']
     ]);
 
+  // 7. Automatisations client concrètes (schémas de flux)
+  const leads = rand(6, 20), conv = rand(2, 5);
+  lecon('Automatisations client concrètes', 'Concevoir des workflows utiles qui font gagner du temps chaque jour.',
+    'Une bonne automatisation remplace une tâche répétitive : capter une demande, la trier, préparer un brouillon de réponse et notifier l’équipe. Un humain valide toujours avant un envoi sensible.',
+    '[Formulaire]\n     ↓\n[IA : résumé + urgence]\n     ↓\n[Brouillon prêt] → [Validation humaine]',
+    'Ne laisse jamais une IA envoyer une promesse de prix ou un contrat sans validation humaine.', [
+      ['Quelle étape doit rester humaine avant d’envoyer un devis important ?', 'validation|valider|la validation', 'Une relecture humaine évite une erreur de prix ou de promesse.', '[IA génère] → [???] → [Envoi client]'],
+      ['Dans un flux de prise de RDV, quel est le bon premier maillon ?', 'formulaire|demande|webhook', 'Tout part d’un événement réel déclenché par le client.'],
+      ['Sur ' + leads + ' demandes reçues, ' + conv + ' deviennent clients. Combien ne sont pas encore converties ?', leads - conv, 'On soustrait les clients signés du total de demandes.', 'Demandes → ' + leads + '\nSignés → ' + conv],
+      ['Un agent trie des mails entre « urgent » et « normal ». Ce travail s’appelle une classification ou une facture ?', 'classification', 'Classer une demande permet de prioriser les urgences.'],
+      ['Faut-il automatiser un processus cassé ou le simplifier d’abord ? (automatiser / simplifier)', 'simplifier', 'Automatiser le désordre ne fait qu’aller plus vite vers l’erreur.'],
+      ['Quel outil courant sert de base de suivi visuel simple pour les prospects ? (Notion / Paint)', 'notion', 'Notion, Airtable ou Sheets permettent de suivre chaque prospect facilement.'],
+      ['Si une automatisation plante en silence, quel garde-fou te prévient ?', 'alerte|notification|erreur', 'Une alerte sur erreur évite de perdre des leads pendant une semaine.'],
+      ['Dans [Mail] → [Filtre] → [Brouillon], combien y a-t-il d’étapes ?', 3, 'Trois blocs clairs suffisent pour un premier agent fiable.']
+    ]);
+
+  // 8. Construire un mini-outil web (HTML / JS)
+  lecon('Mini-outils web (HTML & JS)', 'Comprendre la base d’une page web pour corriger et adapter ce que produit l’IA.',
+    'Une page web est composée de trois couches : HTML (la structure : titres, boutons, textes), CSS (le style : couleurs, polices, mise en page) et JavaScript (la logique : clics, calculs, sauvegarde locale).',
+    '  HTML → structure (quoi)\n  CSS  → style (à quoi ça ressemble)\n  JS   → action (ce qui se passe au clic)',
+    'HTML structure, CSS habille, JavaScript anime et calcule.', [
+      ['Quelle couche gère les couleurs et la mise en page ?', 'css', 'Le CSS contrôle l’apparence visuelle sans toucher aux données.'],
+      ['Quelle couche réagit quand on clique sur un bouton ?', 'js|javascript', 'JavaScript rend la page interactive et exécute la logique.'],
+      ['Quelle couche définit un titre <h1> ou un bouton <button> ?', 'html', 'Le HTML donne le squelette sémantique de la page.'],
+      ['Où un site simple peut-il sauvegarder ta progression sans serveur ? (localStorage / imprimante)', 'localstorage', 'localStorage garde les données localement dans le navigateur.'],
+      ['Sur téléphone, quelle balise adapte la largeur de la page à l’écran ?', 'viewport', 'meta name="viewport" évite un texte minuscule dézoomé.'],
+      ['Un lien qui commence par https:// est-il chiffré en transit ? (oui / non)', 'oui', 'HTTPS protège les échanges entre le navigateur et le site.'],
+      ['Pour corriger un seul bug visuel généré par IA, tu demandes une refonte totale ou un patch ciblé ?', 'patch|ciblé|un patch', 'Modifier seulement la zone cassée évite de casser ce qui marchait.'],
+      ['Quelle plateforme gratuite permet d’héberger un site HTML statique en HTTPS ?', 'github pages|github|netlify|vercel', 'Un hébergement statique gratuit suffit pour démarrer à 0 €.']
+    ]);
+
+  // 9. Trouver & convaincre ses 3 premiers clients
+  const msg = rand(10, 25), rep = rand(2, 6);
+  lecon('Tes 3 premiers clients', 'Passer de la démo à un vrai premier paiement sans pub payante.',
+    'Vise un secteur précis (artisans, coachs, salons locaux) avec un problème évident (site absent, demandes sans réponse, devis lents). Envoie un message court avec une preuve concrète ou une mini-démo adaptée.',
+    '  [1] Repérer un vrai problème\n         ↓\n  [2] Faire 1 démo courte\n         ↓\n  [3] Message de 4 lignes + appel',
+    'Un message court et ciblé bat 100 messages génériques copiés-collés.', [
+      ['Tu envoies ' + msg + ' messages et ' + rep + ' prospects répondent. Combien n’ont pas répondu ?', msg - rep, 'On retire les réponses du total envoyé.', 'Envoyés → ' + msg + '\nRéponses → ' + rep],
+      ['Un bon premier message parle surtout de toi ou du problème du client ?', 'problème|client|du problème|du client', 'Le prospect lit ce qui concerne son business et son temps.'],
+      ['Une petite vidéo de 60 s qui montre sa propre démo est-elle plus forte qu’un long pavé ? (oui / non)', 'oui', 'Voir le résultat concret rassure immédiatement.'],
+      ['Vaut-il mieux démarcher 10 secteurs différents ou 1 seul secteur précis au début ?', 'un seul|1|précis', 'Répéter la même offre permet de devenir rapide et rentable.'],
+      ['Avant de démarrer une mission payée, quel document valide l’accord ? (devis / story)', 'devis|un devis|contrat', 'Un accord écrit évite les changements gratuits sans fin.'],
+      ['Un prospect dit « c’est trop cher ». Premier réflexe : baisser tout ou réduire le périmètre ?', 'réduire|périmètre|options', 'Garde la valeur de ton travail : propose une version plus simple.'],
+      ['Après un projet réussi, que demander pour convaincre le suivant ?', 'avis|témoignage|recommandation', 'Un vrai avis client vaut de l’or pour vendre la suite.'],
+      ['Quel coût fixe faut-il viser pour trouver son tout premier client en euros ?', 0, 'Tu n’as besoin ni de pub ni d’abonnement cher pour signer le premier.']
+    ]);
+
+  // 10. Protéger ses projets & ses clients
+  lecon('Protéger projets & clients', 'Garder la confiance de tes clients : sauvegardes, droits et hygiène.',
+    'Travailler sérieusement, c’est savoir restaurer si quelque chose casse : sauvegardes régulières (règle 3-2-1), accès limités au strict nécessaire, suppression des accès quand une mission est finie, et aucune donnée client sur un dépôt public.',
+    '  Sauvegarde 3-2-1 :\n  3 copies · 2 supports · 1 hors ligne / distante',
+    'Un accès donné pour une mission doit être révoqué dès qu’elle est terminée.', [
+      ['Dans la règle de sauvegarde 3-2-1, combien de copies totales faut-il ?', 3, 'Trois copies évitent de tout perdre sur une panne unique.'],
+      ['Un client te donne un accès pour 1 semaine. À la fin du projet, tu le gardes ou tu le retires ?', 'retires|retirer|supprimer|révoquer', 'Moins d’accès ouverts = moins de risques des deux côtés.'],
+      ['Quel type de dépôt Git utiliser pour du code ou des notes clients ? (privé / public)', 'privé', 'Un dépôt public expose tout à n’importe qui sur Internet.'],
+      ['Faut-il donner le même mot de passe à tous tes clients ? (oui / non)', 'non', 'Chaque accès doit être unique et isolé.'],
+      ['Une facture ou un contrat client doit-il finir sur un serveur IA public sans anonymiser ? (oui / non)', 'non', 'Retire toujours les noms, emails et infos sensibles si tu demandes de l’aide.'],
+      ['Un lien partagé sur ton réseau privé (Tailscale) doit-il être ouvert à un inconnu ? (oui / non)', 'non', 'Garde ton réseau personnel strictement privé.'],
+      ['Avant de modifier un site client en ligne, quel réflexe évite une catastrophe ?', 'sauvegarde|backup|copie', 'Une sauvegarde avant modif permet de revenir en arrière en 10 secondes.'],
+      ['En résumé, quel mot décrit le fait de réduire ce qu’on expose inutilement ?', 'opsec', 'L’opsec est une habitude quotidienne, pas un logiciel magique.']
+    ]);
+
   return chapitres;
 }
