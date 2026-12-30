@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Trace">
+<meta name="theme-color" content="#0d1117">
+<title>Trace — Parcours IA · No-Code · Business · Opsec</title>
+<style>
+  :root{--bg:#0d1117;--card:#161b22;--card2:#1c232d;--txt:#e6edf3;--mut:#8b949e;--acc:#f97d30;--ok:#3fb950;--bad:#f85149;--line:#30363d}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);padding:env(safe-area-inset-top) 16px calc(32px + env(safe-area-inset-bottom))}
+  .wrap{max-width:680px;margin:0 auto}
+  header{display:flex;align-items:center;justify-content:space-between;padding:18px 0 12px;border-bottom:1px solid var(--line);margin-bottom:18px}
+  h1{font-size:20px;margin:0;display:flex;align-items:center;gap:10px}
+  .badge{background:#21262d;border:1px solid var(--line);padding:4px 10px;border-radius:999px;font-size:12px;color:var(--mut)}
+  .progress{height:6px;background:#21262d;border-radius:999px;overflow:hidden;margin:12px 0 18px}
+  .bar{height:100%;background:linear-gradient(90deg,var(--acc),#ffb27a);width:0%;transition:width .3s}
+  .grid{display:grid;gap:12px}
+  .mod{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;text-align:left;color:inherit;width:100%}
+  .mod:active{transform:scale(.99)}
+  .mod h2{margin:0 0 4px;font-size:16px;display:flex;justify-content:space-between;align-items:center}
+  .mod p{margin:0;font-size:13px;color:var(--mut);line-height:1.45}
+  .tag{font-size:11px;color:var(--acc);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+  .card h2{margin:0 0 8px;font-size:18px}
+  .card p{margin:0 0 12px;font-size:14px;line-height:1.55;color:#c9d1d9}
+  pre{background:#090d13;border:1px solid var(--line);border-radius:10px;padding:12px;overflow-x:auto;font-size:12.5px;color:#ffb27a;margin:0 0 12px}
+  .q{font-weight:600;font-size:15px;margin:0 0 12px;line-height:1.45}
+  .opt{display:block;width:100%;text-align:left;background:var(--card2);border:1px solid var(--line);color:var(--txt);padding:12px 14px;border-radius:10px;margin-bottom:8px;font-size:14px;cursor:pointer}
+  .opt.ok{border-color:var(--ok);background:rgba(63,185,80,.15)}
+  .opt.bad{border-color:var(--bad);background:rgba(248,81,73,.15)}
+  .fb{margin-top:10px;padding:12px;border-radius:10px;font-size:13.5px;line-height:1.45;background:#090d13;border:1px solid var(--line)}
+  .btn{background:var(--acc);color:#111;font-weight:700;border:none;border-radius:10px;padding:12px 16px;font-size:14px;cursor:pointer;width:100%}
+  .btn.sec{background:#21262d;color:var(--txt);border:1px solid var(--line);margin-top:8px}
+  .back{background:none;border:none;color:var(--mut);font-size:14px;padding:0;margin-bottom:14px;cursor:pointer}
+  .tip{font-size:12px;color:var(--mut);margin-top:18px;padding:12px;border-radius:10px;border:1px dashed var(--line);line-height:1.45}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🦀 Trace</h1>
+    <span class="badge" id="scoreBadge">0 / 0 validés</span>
+  </header>
+  <div id="app"></div>
+  <div class="tip"><strong>Installer sur iPhone :</strong> ouvre ce lien dans Safari → bouton <strong>Partager</strong> → <strong>Sur l’écran d’accueil</strong>. Fonctionne ensuite hors ligne, 100 % privé sur ton téléphone.</div>
+</div>
+<script>
+const MODULES = [
+  {
+    id:"ia", tag:"Module 1", title:"IA utile & Agents", desc:"Passer au-delà de ChatGPT pour les devoirs : prompter, vérifier, structurer des workflows.",
+    items:[
+      {t:"Quatre éléments d’une demande pro", body:"Une bonne demande donne toujours : le but, le contexte, les limites et comment vérifier le résultat.", code:"But : créer un modèle de réponse client\nContexte : salon de coiffure local\nLimite : 5 lignes max, ton naturel\nVérif : pas de prix inventé",
+       q:"Quel bout de prompt évite que l’IA casse ce qui marchait déjà ?", opts:["« Fais mieux »","« Ne change rien d’autre »","« Sois créatif »","« Réponds vite »"], ok:1, exp:"La limite empêche l’IA de réécrire ce que tu n’as pas demandé."},
+      {t:"Hallucinations & vérification", body:"Une IA prédit une suite probable. Elle peut inventer une date, un prix ou un avis client avec un ton très sûr.", code:"Ton assuré ≠ preuve.\nToujours vérifier chiffres, lois, tarifs et sources.",
+       q:"Tu veux intégrer un agent IA pour répondre aux horaires d’un client. Quel garde-fou est indispensable ?", opts:["Lui demander d’être sûr de lui","Lui fournir la vraie fiche d’horaires et interdire d’inventer","Utiliser 2 IA qui discutent entre elles","Lui laisser deviner via Google"], ok:1, exp:"Un agent pro ne répond que depuis une source vérifiée, jamais de mémoire."},
+      {t:"Contexte propre", body:"Plus la conversation est longue et mélangée, plus l’IA oublie des consignes.", code:"1 tâche / 1 client = 1 conversation neuve.",
+       q:"Tu passes d’un script client à ton exposé de demain. Que fais-tu ?", opts:["Je continue dans le même chat","J’ouvre une nouvelle conversation","Je mets tout en majuscules","Je supprime mon navigateur"], ok:1, exp:"Un contexte propre donne des réponses beaucoup plus fiables."}
+    ]
+  },
+  {
+    id:"nocode", tag:"Module 2", title:"No-Code & Code concret", desc:"Construire vite des outils vendables : sites, automatisations, API, webhooks.",
+    items:[
+      {t:"Comment marche une automatisation", body:"Presque tous les agents utiles suivent 3 briques : un déclencheur (ex. nouveau formulaire), une action IA ou filtre, puis une sortie (mail, Notion, Google Sheets).", code:"Formulaire rempli -> IA classe la demande -> Fiche client créée",
+       q:"Dans un workflow client, le « déclencheur » (trigger) c’est :", opts:["La couleur du site","L’événement qui lance l’automatisation","Le mot de passe du client","La facture finale"], ok:1, exp:"Sans déclencheur (webhook, mail, formulaire, horaire), rien ne démarre."},
+      {t:"API & JSON en 10 secondes", body:"Une API permet à deux outils de se parler. Elles s’échangent souvent du JSON : des paires clé / valeur.", code:"{\n  \"client\": \"Studio Nord\",\n  \"demande\": \"devis site\"\n}",
+       q:"Dans le JSON ci-dessus, quelle valeur correspond à « demande » ?", opts:["Studio Nord","client","devis site","JSON"], ok:2, exp:"Lire un JSON simple suffit déjà à connecter la plupart des outils no-code (Make, n8n, Zapier)."},
+      {t:"Démo avant perfection", body:"Un client n’achète pas du code propre : il achète un gain de temps visible.", code:"1. Petit prototype qui marche\n2. Capture / courte vidéo\n3. Correction seulement après retour réel",
+       q:"Tu veux tester une idée d’agent pour des commerces locaux. Par quoi commencer ?", opts:["Passer 3 mois à tout coder","Faire une démo simple qui résout 1 tâche précise","Acheter 5 abonnements payants","Attendre d’être experte en Python"], ok:1, exp:"Une petite démo réelle prouve la valeur sans dépenser avant de vendre."}
+    ]
+  },
+  {
+    id:"business", tag:"Module 3", title:"Gagner avant de dépenser", desc:"Vendre des agents et services : offre claire, coût zéro au départ, prix, prospection.",
+    items:[
+      {t:"Règle n°1 : zéro dépense fixe inutile", body:"Ne paie pas des outils mensuels avant d’avoir un client qui paie. Utilise les offres gratuites pour construire ta première démo.", code:"Marge réelle = Prix vendu - Coûts réels (outils + temps)",
+       q:"Tu as 0 client pour l’instant. Quelle décision est la plus saine ?", opts:["Prendre 150 €/mois d’outils pro","Créer une démo sur des outils gratuits puis vendre","Commander 500 cartes de visite","Payer de la pub Instagram"], ok:1, exp:"Valide que quelqu’un paie avant d’ouvrir le portefeuille."},
+      {t:"Vendre un résultat, pas un outil", body:"Personne ne veut « un workflow n8n + LLM ». Un artisan veut « ne plus rater de demandes clients quand il travaille ».", code:"Faible : Je vends un agent IA.\nFort   : Vos demandes clients triées et répondues en 2 min.",
+       q:"Quelle accroche a le plus de chances de faire répondre un prospect ?", opts:["J’utilise des LLM multimodaux","J’automatise la prise de rendez-vous pour ne plus perdre d’appels","J’ai fait un cours sur le no-code","Mon tarif est flexible"], ok:1, exp:"Parle du problème du client et du résultat mesurable."},
+      {t:"Fixer un prix simple & transparent", body:"Évite les prix flous. Une offre claire = un livrable précis, un délai, un prix fixe, et une option maintenance.", code:"Mise en place : prix fixe\nOption suivi mensuel : seulement si le client en a besoin",
+       q:"Un prospect demande une boutique complète + réservation + 3 langues au prix d’une page simple. Tu fais quoi ?", opts:["Tout accepter au même prix","Découper : socle clair + options tarifées","Dire oui puis improviser","Disparaître"], ok:1, exp:"Cadrer le périmètre protège ton temps et crédibilise ton offre."}
+    ]
+  },
+  {
+    id:"opsec", tag:"Module 4", title:"Opsec & OSINT défensif", desc:"Se protéger, vérifier une entreprise/source et éviter les arnaques avant de bosser.",
+    items:[
+      {t:"Compartimenter ses accès", body:"Ne mélange jamais tes comptes perso, tes projets pro et tes mots de passe. Active la double authentification (2FA) partout.", code:"1 service = 1 mot de passe unique (gestionnaire)\n2FA activée (appli, pas seulement SMS)",
+       q:"Tu travailles avec un nouveau client sur un outil. Quel réflexe opsec adopter ?", opts:["Réutiliser ton mot de passe Gmail","Créer un accès séparé + mot de passe unique + 2FA","Lui envoyer ton mot de passe par SMS","Partager ton compte principal"], ok:1, exp:"Si un accès fuit, les autres restent intacts."},
+      {t:"OSINT légal avant de contacter", body:"Avant de démarcher une entreprise, vérifie qu’elle est réelle, active et sérieuse avec des sources publiques (site, avis, mentions légales, réseaux).", code:"Contrôler : activité récente, contact officiel, besoins visibles.",
+       q:"Tu reçois une « super mission » trop belle pour être vraie avec demande de virement/achat avant démarrage. Réflexe ?", opts:["Payer vite pour bloquer la place","Stop : vérifier l’identité via sources publiques, ne rien avancer","Envoyer sa pièce d’identité","Installer leur fichier .exe"], ok:1, exp:"Un vrai client ne demande jamais d’avancer de l’argent ni d’installer un fichier douteux."},
+      {t:"Ne jamais exposer de données privées", body:"Ne colle jamais de clés API, contrats clients, adresses ou mots de passe dans un dépôt public ou un chat partagé.", code:"Avant d’envoyer une capture ou un fichier :\nmasquer emails, téléphones, clés et adresses.",
+       q:"Tu veux montrer une démo à un ami. Que vérifies-tu sur ta capture ?", opts:["Rien, c’est rapide","Qu’aucun token, email client ni info perso n’apparaît","Juste la luminosité","Le nombre de likes"], ok:1, exp:"Une fuite de clé API peut coûter cher en quelques minutes."}
+    ]
+  }
+];
+
+const KEY = "trace_suzanne_v1";
+let done = {};
+try { done = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch {}
+const total = MODULES.reduce((n,m)=>n+m.items.length,0);
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch {} };
+const badge = () => {
+  const k = Object.keys(done).length;
+  document.getElementById("scoreBadge").textContent = `${k} / ${total} validés`;
+};
+
+function home(){
+  badge();
+  const k = Object.keys(done).length;
+  const pct = total ? Math.round(100*k/total) : 0;
+  let html = `<div class="progress"><div class="bar" style="width:${pct}%"></div></div><div class="grid">`;
+  for(const m of MODULES){
+    const d = m.items.filter((_,i)=>done[m.id+"_"+i]).length;
+    html += `<button class="mod" onclick="openMod('${m.id}')">
+      <div class="tag">${m.tag}</div>
+      <h2><span>${m.title}</span><span style="color:var(--mut);font-size:13px">${d}/${m.items.length}</span></h2>
+      <p>${m.desc}</p>
+    </button>`;
+  }
+  html += `</div>`;
+  document.getElementById("app").innerHTML = html;
+}
+
+function openMod(id, idx=0){
+  const m = MODULES.find(x=>x.id===id);
+  if(!m) return home();
+  const it = m.items[idx];
+  const key = id+"_"+idx;
+  badge();
+  document.getElementById("app").innerHTML = `
+    <button class="back" onclick="home()">← Retour aux modules</button>
+    <div class="card">
+      <div class="tag">${m.tag} · Étape ${idx+1}/${m.items.length}</div>
+      <h2>${it.t}</h2>
+      <p>${it.body}</p>
+      <pre>${it.code}</pre>
+      <div class="q">${it.q}</div>
+      <div id="opts">${it.opts.map((o,i)=>`<button class="opt" onclick="ans('${id}',${idx},${i})">${o}</button>`).join("")}</div>
+      <div id="fb"></div>
+    </div>
+    ${idx+1<m.items.length?`<button class="btn sec" onclick="openMod('${id}',${idx+1})">Étape suivante →</button>`:`<button class="btn sec" onclick="home()">Terminer le module ✓</button>`}
+  `;
+}
+
+function ans(id, idx, choice){
+  const m = MODULES.find(x=>x.id===id), it = m.items[idx];
+  const btns = document.querySelectorAll("#opts .opt");
+  btns.forEach((b,i)=>{
+    b.disabled = true;
+    if(i===it.ok) b.classList.add("ok");
+    else if(i===choice) b.classList.add("bad");
+  });
+  const ok = choice === it.ok;
+  if(ok){ done[id+"_"+idx] = 1; save(); badge(); }
+  document.getElementById("fb").innerHTML = `<div class="fb">${ok?"<strong>✅ Validé.</strong> ":"<strong>❌ Pas tout à fait.</strong> "}${it.exp}</div>`;
+}
+home();
+</script>
+</body>
+</html>
